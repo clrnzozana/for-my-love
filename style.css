@@ -1,0 +1,472 @@
+:root {
+    --bg-color: #FDE8E9; /* Calming light pink */
+    --rose: #D13A63; /* Thin red outline border */
+    --heart-red: #D81B60; /* Solid red heart */
+    --white: #ffffff;
+    --envelope-base: #eba0ab; /* Inside back layer */
+    --envelope-flap: #F7B9C4; /* Pink envelope flaps */
+    --paper-bg: #FFF8E7; /* Cream-colored paper */
+    --maroon-text: #6B1130; /* Soft maroon font */
+}
+
+body {
+    background: var(--bg-color);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Caveat', cursive;
+    overflow: hidden;
+    text-align: center;
+}
+
+.hidden { display: none !important; }
+
+/* --- STAGE 1: THE LOCK --- */
+#lock-screen {
+    z-index: 10;
+    display: flex;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#lock-screen h2 {
+    margin-bottom: 5px !important;
+}
+
+.heart-lock-container {
+    position: relative;
+    width: 75vw;
+    max-width: 225px;
+    aspect-ratio: 180 / 220; /* Match SVG viewBox for perfect alignment */
+    height: auto;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.shackle-open {
+    animation: padlockUnlock 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    transform-origin: 70px 40px; /* Pivots around the right leg */
+}
+
+@keyframes padlockUnlock {
+    0% { transform: translateY(0) rotateY(0deg); }
+    35% { transform: translateY(-35px) rotateY(0deg); } /* Pop up perfectly clearing left leg */
+    100% { transform: translateY(-35px) rotateY(180deg); } /* Swivel around right leg */
+}
+
+.heart-pop-out {
+    animation: heartSuccess 0.5s ease-in-out forwards;
+}
+
+@keyframes heartSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+.lock-fade {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    top: -20px;
+    z-index: 100;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+.external-pin {
+    width: 140px;
+    margin: 5px 0;
+    padding: 10px;
+    font-size: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    border: 2px solid var(--rose);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.95);
+    color: var(--rose);
+    outline: none;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    letter-spacing: 6px;
+    font-family: 'Quicksand', sans-serif;
+    display: block;
+}
+
+.unlock-btn {
+    width: 140px;
+    margin-top: 10px;
+    padding: 12px;
+    background: white;
+    border: 2px solid var(--rose);
+    border-radius: 30px;
+    color: var(--rose);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(177, 31, 41, 0.15);
+    transition: 0.3s;
+    font-size: 16px;
+    position: relative;
+    z-index: 11;
+    display: block;
+}
+
+.unlock-btn:hover {
+    background: #ffecf0;
+    transform: scale(1.05);
+}
+
+/* --- STAGE 2 & 3: THE ENVELOPE AND PAPER --- */
+#surprise-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100vw;
+    box-sizing: border-box;
+}
+
+/* --- STAGE 2: THE GREETING --- */
+#greeting-screen {
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+}
+
+#greeting-svg-big {
+    width: 90%;
+    max-width: 800px;
+    height: auto;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.pop-in {
+    animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 360px;
+    height: 240px;
+    margin: 0 auto;
+    transform: rotate(-3deg);
+    transition: transform 0.4s;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.envelope-wrapper:hover {
+    transform: rotate(0deg);
+}
+
+.envelope-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 4; /* On top of paper */
+    pointer-events: none;
+    filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.15));
+}
+
+.envelope-svg-base {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1; /* Behind paper */
+    pointer-events: none;
+}
+
+.flap-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 6; /* Tops everything initially */
+    transform-origin: top;
+    transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none; /* Let clicks pass to wrapper */
+}
+
+.seal-path {
+    transition: 0.3s;
+}
+
+.env-open .flap-svg {
+    transform: rotateX(150deg); /* Opens outward more realistically */
+    z-index: 0;
+    transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.env-open .seal-path {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.env-open.envelope-wrapper {
+    transform: rotate(0deg);
+}
+
+.paper-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 220px;
+    background: var(--paper-bg);
+    border: 2px solid #edddc0;
+    border-radius: 5px;
+    z-index: 2; /* Between base and front */
+    transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition-delay: 0.4s; /* Wait for flap to move a bit */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.folded-text {
+    font-family: 'Sacramento', cursive;
+    font-size: 3.2rem;
+    color: var(--maroon-text);
+    text-align: center;
+    font-weight: bold;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    transition: opacity 0.6s ease;
+}
+
+.paper-content-inner {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+    padding: 30px 30px 50px 30px; /* Extra bottom padding for smooth scrolling */
+    box-sizing: border-box;
+    overflow-y: auto;
+    text-align: left;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease 0.3s;
+    color: var(--maroon-text);
+}
+
+.paper-content-inner p {
+    color: var(--maroon-text) !important;
+}
+
+.env-open .paper-container {
+    /* Slide up halfway */
+    transform: translate(-50%, calc(-50% - 120px));
+    z-index: 2; /* Keep behind envelope front flap */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s; /* Keeps delay for initial open */
+}
+
+.paper-unfolded {
+    /* Unfold to center and expand dynamically */
+    transform: translate(-50%, -50%) rotate(-1deg) !important;
+    width: 90vw !important;
+    max-width: 500px !important;
+    height: 85vh !important;
+    max-height: 700px !important;
+    border-radius: 12px !important;
+    cursor: default !important;
+    z-index: 100 !important; /* Pop out to cover envelope */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important; /* Smooth expansion */
+}
+
+.paper-unfolded .folded-text {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.paper-unfolded .paper-content-inner {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.paper-content-inner::-webkit-scrollbar { width: 6px; }
+.paper-content-inner::-webkit-scrollbar-track { background: transparent; }
+.paper-content-inner::-webkit-scrollbar-thumb { background: #d81b60; border-radius: 3px; }
+
+/* FLOATING HEARTS */
+.heart { position: absolute; color: var(--rose); animation: floatUp 4s linear infinite; pointer-events: none; z-index: 100; }
+.heart svg { width: 100%; height: 100%; fill: currentColor; }
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-100vh); opacity: 0; } }
+
+/* SOLID DECORATIVE HEARTS */
+.breathing-heart { 
+    position: absolute; 
+    color: var(--heart-red); 
+    opacity: 0; 
+    pointer-events: none; 
+    z-index: 0; 
+    animation: heartPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.breathing-heart svg { width: 100%; height: 100%; fill: currentColor; }
+
+@keyframes heartPop {
+    0% { transform: scale(0) rotate(var(--rot)); opacity: 0; }
+    70% { transform: scale(1.2) rotate(var(--rot)); opacity: 1; }
+    100% { transform: scale(1) rotate(var(--rot)); opacity: 1; }
+}
+
+.breathing-heart.pulse-steady {
+    animation: heartPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+               softPulse 5s ease-in-out infinite 0.6s;
+}
+
+@keyframes softPulse {
+    0%, 100% { transform: scale(1) rotate(var(--rot)); opacity: 0.8; }
+    50% { transform: scale(1.15) rotate(var(--rot)); opacity: 1; }
+}
+
+/* --- ERROR MODAL --- */
+#error-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(253, 232, 233, 0.85); /* Soft pink blur */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+#error-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.error-card {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    border: 2px solid var(--rose);
+    box-shadow: 0 15px 35px rgba(209, 58, 99, 0.2);
+    text-align: center;
+    transform: scale(0.8) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#error-overlay.show .error-card {
+    transform: scale(1) translateY(0);
+}
+
+.sad-face {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 5px;
+    animation: slightShake 3s infinite ease-in-out;
+}
+
+@keyframes slightShake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+@keyframes bounceLeft {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-10px); }
+}
+
+@keyframes bounceRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+/* --- FINAL SURPRISE MODAL --- */
+#final-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(253, 232, 233, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+#final-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#final-overlay.show .error-card {
+    transform: scale(1) translateY(0);
+}
+
+.floating-message {
+    text-align: center;
+    transform: scale(0.8) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+}
+
+#final-overlay.show .floating-message {
+    transform: scale(1) translateY(0);
+}
+
+/* --- RESPONSIVENESS SCALING --- */
+@media (max-width: 400px) {
+    #surprise-area {
+        transform: scale(0.85);
+    }
+}
+@media (max-width: 320px) {
+    #surprise-area {
+        transform: scale(0.75);
+    }
+}

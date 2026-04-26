@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sweetheart</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sacramento&family=Caveat:wght@400;700&family=Alex+Brush&family=Quicksand:wght@300;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="lock-screen">
+        <h2
+            style="font-family: 'Sacramento', cursive; color: var(--maroon-text); font-size: 2.5rem; margin: 0 0 20px 0; width: 100%; text-align: center;">
+            Unlock to see the message</h2>
+        <div class="heart-lock-container">
+            <svg width="100%" height="100%" viewBox="-40 -80 180 220" preserveAspectRatio="xMidYMid meet"
+                xmlns="http://www.w3.org/2000/svg" class="heart-svg">
+                <!-- Shackle -->
+                <path id="shackle" d="M 30 40 L 30 10 C 30 -20, 70 -20, 70 10 L 70 60" fill="none" stroke="#dcdde1"
+                    stroke-width="10" stroke-linecap="round" />
+                <g transform="translate(7.5, 7.5) scale(0.85)">
+                    <!-- Heart Body -->
+                    <path
+                        d="M 50 30 A 25 25 0 0 1 100 30 C 100 60, 75 80, 50 95 C 25 80, 0 60, 0 30 A 25 25 0 0 1 50 30 Z"
+                        fill="url(#grad)" stroke="#dc2626" stroke-width="2" />
+                    <!-- Keyhole Graphic (Centered) -->
+                    <circle cx="50" cy="50" r="4" fill="#6B1130" />
+                    <path d="M 47 50 L 53 50 L 52 62 L 48 62 Z" fill="#6B1130" />
+                </g>
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#fca5a5;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#fecaca;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <input type="password" id="pin" inputmode="numeric" pattern="[0-9]*"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="4" placeholder="••••"
+            class="external-pin">
+        <button onclick="unlock()" class="unlock-btn">Unlock</button>
+    </div>
+
+    <div id="greeting-screen" class="hidden">
+        <svg viewBox="0 0 800 300" id="greeting-svg-big">
+            <!-- Top curve for Happy Birthday -->
+            <path id="curve-top" d="M 100 140 Q 400 40 700 140" fill="transparent" />
+            <!-- Bottom curve for My Sweetheart -->
+            <path id="curve-bottom" d="M 100 240 Q 400 140 700 240" fill="transparent" />
+
+            <text width="800" text-anchor="middle">
+                <textPath href="#curve-top" startOffset="50%" fill="var(--maroon-text)"
+                    style="font-family: 'Sacramento', cursive; font-size: 85px;">
+                    Happy Birthday
+                </textPath>
+            </text>
+            <text width="800" text-anchor="middle">
+                <textPath href="#curve-bottom" startOffset="50%" fill="var(--maroon-text)"
+                    style="font-family: 'Sacramento', cursive; font-size: 85px;">
+                    My Sweetheart!!
+                </textPath>
+            </text>
+        </svg>
+        <button onclick="showEnvelope()" class="unlock-btn" style="margin-top: 50px;">See the Message</button>
+    </div>
+
+    <div id="surprise-area" class="hidden">
+        <div class="envelope-wrapper" id="envelope" onclick="handleTap(event)">
+
+            <!-- Envelope Base (Back) -->
+            <svg width="360" height="240" viewBox="0 0 360 240" class="envelope-svg-base">
+                <rect x="2" y="2" width="356" height="236" fill="var(--envelope-base)" stroke="var(--rose)"
+                    stroke-width="4" rx="12" ry="12" />
+            </svg>
+
+            <!-- The Paper (Folded initially) -->
+            <div class="paper-container" id="paperBody">
+                <div class="folded-text" id="foldedText">To My love</div>
+                <div class="paper-content-inner" id="paperContent">
+                    <p
+                        style="font-family: 'Sacramento', cursive; font-size: 2.5rem; color: var(--rose); margin-bottom: 20px;">
+                        Dear Love,</p>
+                    <p style="text-indent: 20px; line-height: 1.6; margin-bottom: 15px; font-size: 1.25rem;">
+                        I’m glad that i’m here being able to see you grow, not just by the age but for who you becoming
+                        more babe at sana hindi ka mabago sa kung paano mo ipakita palagi sakin yung pagiging makatotoo
+                        mo and walang sawang pag mamahal and if may mag bago man i hope it’s for you to become more
+                        better more thriving at marami pang pag babago na mag papatibay sayo at mag gagabay sayoo nang
+                        pagiging successful mo pag dating ng panahon at lagi mong tandaan babee na kasama mo ko palagi
+                        hanggang dulo at hanggang sa makamit mo yung mga pangarap mo at ang pangarap natin, Ako ang
+                        saksi sa lahat ng sikap mo sa buhay at ako ang mag sisilbi mong sandalan at pahinga sa tuwing
+                        napapagod ka at pinanghihinaan ka sa pagsubok ng buhay. Mahal na mahal kita palagi at sayo ko
+                        lang nakikita ang buhay na pinapangarap ko at sa pag lipas ng marami pang taon tayo ay
+                        mananatiling iisa, ikaw at ako hanggang dulo mahal.
+                    </p>
+                    <p style="text-indent: 20px; line-height: 1.6; margin-bottom: 15px; font-size: 1.25rem;">
+                        Mahal, Patawarin mo rin sana ako kung minsa’y nag kukulang ako, may pagkakamali ako, at hindi
+                        nagagawa yung mga gusto mong dapat gawin o ginagawa ko, naiintindihan ko na gusto mong
+                        maramdaman yung pag ibig na dapat mong nararamdaman sa sarili mong pamamaraan at kahit ganun
+                        mahal pinipili ko palagi na iparamdam sa’yo yung ibang pamamaraan at kung mas higit pa sa mga
+                        inaasahan mo at sana kahit papaano ay naipaparamdam ko yun sa’yo mahal.
+                    </p>
+                    <p style="text-indent: 20px; line-height: 1.6; margin-bottom: 15px; font-size: 1.25rem;">
+                        Nawa’y marami pang taon ang dumating sa’yo at sa atin mahal, walang hanggang pasasalamat palagi
+                        sa pag titiis, pag sisikap at pag bigay ng pasensya sa tuwing may mga hindi tayo pag kakasundo,
+                        tampuhan at hindi pag kakaintindihan, at kahit ganun, palagi at pinapanatili kong ikaw at ikaw
+                        ay mahalin lalo sa mga oras na yun.
+                    </p>
+                    <p
+                        style="font-family: 'Quicksand', sans-serif; font-size: 1.5rem; color: var(--maroon-text); text-align: center; margin-top: 35px; font-weight: bold;">
+                        HAPPY 21st BIRTHDAY MY LOVE!!</p>
+                    <p
+                        style="font-family: 'Caveat', cursive; font-size: 2rem; color: var(--rose); text-align: right; margin-top: 15px;">
+                        Your love,<br>Dayo</p>
+
+                    <!-- Continue Arrow -->
+                    <div style="text-align: center; margin-top: 40px; padding-bottom: 20px;">
+                        <button onclick="showFinalSurprise(event)"
+                            style="background: none; border: none; cursor: pointer; color: var(--rose); padding: 10px; animation: bounceRight 2s infinite;">
+                            <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Envelope Front & Flaps -->
+            <svg width="360" height="240" viewBox="0 0 360 240" class="envelope-svg">
+                <!-- Bottom flap -->
+                <path d="M 14 238 L 346 238 Q 358 238, 358 226 L 185 125 Q 180 120, 175 125 L 2 226 Q 2 238, 14 238 Z"
+                    fill="var(--envelope-base)" stroke="var(--rose)" stroke-width="4" stroke-linejoin="round" />
+                <!-- Left flap -->
+                <path d="M 2 14 L 2 226 Q 2 238, 14 238 L 175 125 Q 180 120, 175 115 L 14 2 Q 2 2, 2 14 Z"
+                    fill="var(--envelope-flap)" stroke="var(--rose)" stroke-width="4" stroke-linejoin="round" />
+                <!-- Right flap -->
+                <path d="M 358 14 L 358 226 Q 358 238, 346 238 L 185 125 Q 180 120, 185 115 L 346 2 Q 358 2, 358 14 Z"
+                    fill="var(--envelope-flap)" stroke="var(--rose)" stroke-width="4" stroke-linejoin="round" />
+
+                <!-- Heart Seal exactly where flaps meet -->
+                <path class="seal-path"
+                    d="M 180 135 C 160 115, 140 100, 140 85 C 140 70, 160 60, 180 85 C 200 60, 220 70, 220 85 C 220 100, 200 115, 180 135 Z"
+                    fill="var(--heart-red)" stroke="var(--rose)" stroke-width="2" />
+            </svg>
+
+            <!-- Top Flap (Animated opening) -->
+            <svg width="360" height="240" viewBox="0 0 360 240" class="flap-svg" id="topFlap">
+                <path d="M 14 2 L 346 2 Q 358 2, 358 14 L 185 135 Q 180 140, 175 135 L 2 14 Q 2 2, 14 2 Z"
+                    fill="var(--envelope-flap)" stroke="var(--rose)" stroke-width="4" stroke-linejoin="round" />
+                <!-- Top flap overlap heart -->
+                <path class="seal-path"
+                    d="M 180 135 C 160 115, 140 100, 140 85 C 140 70, 160 60, 180 85 C 200 60, 220 70, 220 85 C 220 100, 200 115, 180 135 Z"
+                    fill="var(--heart-red)" stroke="white" stroke-width="0" />
+            </svg>
+
+        </div>
+        <p id="click-hint"
+            style="color: var(--rose); font-style: italic; margin-top: 50px; animation: pulse 2s infinite;">(Tap the
+            envelope to open)</p>
+    </div>
+
+    <div id="error-overlay" onclick="closeError()">
+        <div class="error-card" onclick="event.stopPropagation()">
+            <div class="sad-face">
+                <svg width="64" height="64" viewBox="0 0 100 100" fill="none" stroke="var(--maroon-text)"
+                    stroke-width="6" stroke-linecap="round">
+                    <circle cx="50" cy="50" r="44" stroke-width="5" />
+                    <circle cx="35" cy="45" r="5" fill="var(--maroon-text)" stroke="none" />
+                    <circle cx="65" cy="45" r="5" fill="var(--maroon-text)" stroke="none" />
+                    <path d="M 35 65 Q 50 55 65 65" />
+                </svg>
+            </div>
+            <p
+                style="font-family: 'Quicksand', sans-serif; color: var(--maroon-text); font-weight: bold; font-size: 1.3rem; margin: 15px 0;">
+                The pass is your birthday!</p>
+            <button onclick="closeError()" class="unlock-btn"
+                style="margin: 0 auto; width: auto; padding: 10px 25px;">Try Again</button>
+        </div>
+    </div>
+
+    <div id="final-overlay" onclick="closeFinalSurprise()">
+        <div class="floating-message" onclick="event.stopPropagation()">
+            <div style="margin-bottom: 10px; animation: pulse 1.5s infinite; display: flex; justify-content: center;">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="#ff9999">
+                    <path
+                        d="M 50 30 A 25 25 0 0 1 100 30 C 100 60, 75 80, 50 95 C 25 80, 0 60, 0 30 A 25 25 0 0 1 50 30 Z" />
+                </svg>
+            </div>
+            <svg viewBox="0 0 800 250"
+                style="width: 100%; height: auto; filter: drop-shadow(0px 4px 15px rgba(255,255,255,0.8)); margin-top: -10px;">
+                <path id="final-curve-1" d="M 50 120 Q 400 20 750 120" fill="transparent" />
+                <path id="final-curve-2" d="M 150 210 Q 400 130 650 210" fill="transparent" />
+
+                <text width="800" text-anchor="middle">
+                    <textPath href="#final-curve-1" startOffset="50%" fill="var(--maroon-text)"
+                        style="font-family: 'Sacramento', cursive; font-size: 55px;">
+                        I Love You So Much Babe!!
+                    </textPath>
+                </text>
+                <text width="800" text-anchor="middle">
+                    <textPath href="#final-curve-2" startOffset="50%" fill="var(--maroon-text)"
+                        style="font-family: 'Sacramento', cursive; font-size: 45px;">
+                        Through And Through
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
